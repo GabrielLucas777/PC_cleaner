@@ -1,0 +1,3 @@
+# O robô usa só a biblioteca padrão do Python.
+# pytest é necessário apenas para rodar os testes.
+pytest>=8

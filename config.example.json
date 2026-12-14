@@ -1,0 +1,11 @@
+{
+  "dias_minimos": 7,
+  "dry_run": true,
+  "alvos": ["temp_usuario", "temp_sistema", "cache_navegadores", "lixeira"],
+  "extensoes": [],
+  "tamanho_minimo_bytes": 0,
+  "pastas_protegidas": [],
+  "relatorio_dir": "relatorios",
+  "gatilho": { "disco_percentual": 85, "pasta_gb": 5, "intervalo_minutos": 60 },
+  "notify": { "ativo": false, "webhook_url": "", "telegram_token": "", "telegram_chat_id": "" }
+}
