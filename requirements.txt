@@ -1,3 +1,4 @@
-# O robô usa só a biblioteca padrão do Python.
+# Interface gráfica (a CLI e o robô usam só a biblioteca padrão).
+customtkinter>=5.2
 # pytest é necessário apenas para rodar os testes.
 pytest>=8
