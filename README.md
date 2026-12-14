@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧹 PC Cleaner
+# PC Cleaner
 
 ### Robô RPA de manutenção de endpoint
 
@@ -21,19 +21,19 @@ e gatilho automático — pela interface gráfica ou pela linha de comando.
 Nasceu de uma rotina real de suporte: máquina lenta por disco cheio de
 temporário é chamado repetido, e chamado repetido se automatiza.
 
-## ✨ O que ele faz
+## O que ele faz
 
-- 🖥️ **Interface gráfica em CustomTkinter** — marca os alvos, ajusta os dias
+- **Interface gráfica em CustomTkinter** — marca os alvos, ajusta os dias
   e simula ou executa com dois cliques.
-- 🤖 **Robô autônomo** — modo `--watch` vigia o disco e as pastas e limpa
+- **Robô autônomo** — modo `--watch` vigia o disco e as pastas e limpa
   sozinho quando o gatilho dispara.
-- 🛡️ **Seguro por padrão** — simulação (dry-run) ligada até você desligar;
+- **Seguro por padrão** — simulação (dry-run) ligada até você desligar;
   arquivo em uso é pulado, nunca forçado.
-- 📊 **Relatório auditável** — CSV e JSON com cada arquivo, tamanho, ação
+- **Relatório auditável** — CSV e JSON com cada arquivo, tamanho, ação
   e o motivo de cada decisão.
-- 🔔 **Notificação opcional** — webhook ou Telegram ao terminar a rodada.
+- **Notificação opcional** — webhook ou Telegram ao terminar a rodada.
 
-## 🖥️ Interface gráfica
+## Interface gráfica
 
 ```bash
 pip install -r requirements.txt
@@ -58,7 +58,7 @@ A interface é só a casca: ela reaproveita a mesma engine, config e
 relatório da CLI. A limpeza roda fora da thread da janela, então a tela
 não congela enquanto o robô trabalha.
 
-## 🔄 Como o robô funciona
+## Como o robô funciona
 
 **Gatilho → Regras → Ação → Relatório**
 
@@ -75,7 +75,7 @@ não congela enquanto o robô trabalha.
 
 Detalhes de cada módulo em [docs/arquitetura.md](docs/arquitetura.md).
 
-## 🎯 Alvos de limpeza
+## Alvos de limpeza
 
 Resolvidos por variável de ambiente e plataforma, sem caminho fixo de usuário:
 
@@ -84,7 +84,7 @@ Resolvidos por variável de ambiente e plataforma, sem caminho fixo de usuário:
 - `cache_navegadores` — cache do Chrome, Edge e Firefox
 - `lixeira` — `$Recycle.Bin`
 
-## 📦 Instalação
+## Instalação
 
 Requer Python 3.10+. A CLI e o robô usam só a biblioteca padrão;
 o CustomTkinter é necessário apenas para a interface gráfica.
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 copy config.example.json config.json
 ```
 
-## ▶️ Uso pela linha de comando
+## ▶Uso pela linha de comando
 
 ```bash
 # Simulação: mostra o que apagaria, sem apagar nada (comece por aqui)
@@ -109,7 +109,7 @@ python -m pc_cleaner --config config.json
 python -m pc_cleaner --watch --config config.json
 ```
 
-## ⚙️ Configuração (`config.json`)
+## Configuração (`config.json`)
 
 | Campo | O que faz |
 |---|---|
@@ -126,7 +126,7 @@ python -m pc_cleaner --watch --config config.json
 Na interface gráfica, alvos e dias mínimos vêm da tela; o restante
 (pastas protegidas, relatório, notificação) continua vindo do `config.json`.
 
-## 🗓️ Agendamento no Windows
+## Agendamento no Windows
 
 Para o robô rodar todo dia às 8h sem supervisão:
 
@@ -134,7 +134,7 @@ Para o robô rodar todo dia às 8h sem supervisão:
 schtasks /create /tn "PC Cleaner" /tr "python -m pc_cleaner --config C:\caminho\config.json" /sc daily /st 08:00
 ```
 
-## 🛡️ Segurança
+## Segurança
 
 - **Dry-run por padrão**: nada é apagado até você desligar a simulação —
   e na interface a limpeza real ainda pede confirmação.
@@ -143,7 +143,7 @@ schtasks /create /tn "PC Cleaner" /tr "python -m pc_cleaner --config C:\caminho\
 - Pastas protegidas são intocáveis, mesmo dentro de um alvo.
 - Toda execução gera relatório auditável em CSV e JSON.
 
-## 🧪 Testes
+## Testes
 
 ```bash
 pip install -r requirements.txt
@@ -155,7 +155,7 @@ dry-run sem apagar, pasta protegida, geração de relatório, arquivo em uso
 pulado) e os callbacks da interface (validação de dias, montagem da config
 a partir da tela e rodada completa em simulação), sem precisar de display.
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```
 app.py                  ponto de entrada da interface gráfica
